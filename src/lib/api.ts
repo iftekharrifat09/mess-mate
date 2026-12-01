@@ -173,7 +173,7 @@ export async function apiRequest<T>(
     setMongoDbConnected(false);
     setBackendAvailable(false);
     if (isDescoRequest) {
-      return { success: false, error: 'Could not confirm the DESCO server response. No browser copy is kept; check the saved status before retrying.' };
+      return { success: false, error: 'The Mess Mate server on port 5000 could not be reached. Start it and confirm it is available before retrying. DESCO credentials are never stored in this browser; check the saved status first.' };
     }
     return { success: false, error: 'Network error - using local storage', usingLocalStorage: true };
   }

@@ -7,3 +7,4 @@
 - Third-party account passwords must stay server-side, be encrypted at rest, and never use browser/local fallback, because credential exposure cannot be repaired by synchronization.
 - DESCO encryption uses an explicit production environment key and an ignored persistent key file only for local development, because encrypted credentials must survive restarts without exposing the key.
 - Keep DESCO setup split into server-verified login saving and account ownership verification, because all live requests must use an account authorized by the saved login.
+- Keep backend dependencies and a start script in `backend/package.json`, because local DESCO requests require the Express API to run on port 5000.

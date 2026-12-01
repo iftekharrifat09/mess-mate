@@ -8,8 +8,7 @@ A Node.js + Express + MongoDB backend for the Mess Management System.
 
 ```bash
 cd backend
-npm init -y
-npm install express mongodb cors bcryptjs jsonwebtoken nodemailer dotenv node-fetch@2
+npm install
 ```
 
 ### 2. Configure Environment Variables
@@ -46,11 +45,11 @@ Required environment variables:
 ### 5. Run the Server
 
 ```bash
-node index.js
+npm start
 ```
 
 The server will start on `http://localhost:5000` (or your configured port).
-Check `http://localhost:5000/api/health` to verify MongoDB connection.
+The server requires MongoDB to connect before it starts. Check `http://localhost:5000/api/health`; DESCO setup is available only when the server is running and MongoDB reports `connected`.
 
 ## Frontend Configuration
 
@@ -61,7 +60,9 @@ VITE_API_BASE_URL=http://localhost:5000/api
 VITE_USE_BACKEND=true
 ```
 
-For production, update `VITE_API_BASE_URL` to your deployed backend URL.
+Run the frontend separately with `npm run dev`, then open `http://localhost:8080`. Keep the frontend and backend running in separate terminals while using DESCO locally.
+
+A hosted preview cannot reliably reach a server bound only to your computer. To use DESCO from a hosted preview, deploy the backend and set `VITE_API_BASE_URL` to its publicly reachable HTTPS address.
 
 ## API Endpoints
 
@@ -177,6 +178,7 @@ The backend automatically monitors DESCO prepaid electricity balances and sends 
 
 ### "Failed to fetch" error
 - Ensure the backend server is running on the correct port
+- Confirm `http://localhost:5000/api/health` responds and MongoDB reports `connected`
 - Check CORS settings if frontend and backend are on different domains
 - Verify `VITE_API_BASE_URL` in frontend `.env` matches your backend URL
 
